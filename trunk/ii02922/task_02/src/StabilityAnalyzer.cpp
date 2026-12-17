@@ -33,14 +33,14 @@ std::string magnitudeToText(double value) {
 
 /// Оставить в тексте отчёта только печатные символы из разрешённого набора.
 std::string sanitizeReportText(const std::string& text) {
-    static constexpr char kAllowed[] =
-        " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
-        "abcdefghijklmnopqrstuvwxyz{|}~"
-        "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
-        "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+    static constexpr char kAllowed[] = R"( !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ)";
+    constexpr std::size_t kMaxLength = 256;
     std::string result;
     result.reserve(text.size());
     for (const char c : text) {
+        if (result.size() >= kMaxLength) {
+            break;
+        }
         for (const char ok : kAllowed) {
             if (c == ok) {
                 result.push_back(ok);
@@ -50,6 +50,14 @@ std::string sanitizeReportText(const std::string& text) {
     }
     return result;
 }
+
+/// Предупреждение о неустойчивой модели (единый текст для отчёта).
+constexpr const char* kDivergenceWarning =
+    "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+    "!!  ВНИМАНИЕ: ПРОЦЕСС РАСХОДИТСЯ!\n"
+    "!!  Хотя бы один корень |z| >= 1 лежит вне единичной окружности.\n"
+    "!!  Симуляция будет неустойчивой: скорректируйте коэффициенты.\n"
+    "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
 
 }  // namespace
 
@@ -115,12 +123,7 @@ StabilityReport StabilityAnalyzer::analyzeRoots(
         report.verdict =
             "модель НЕУСТОЙЧИВА: есть корни на границе или вне единичной "
             "окружности";
-        report.warning =
-            "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
-            "!!  ВНИМАНИЕ: ПРОЦЕСС РАСХОДИТСЯ!\n"
-            "!!  Хотя бы один корень |z| >= 1 лежит вне единичной окружности.\n"
-            "!!  Симуляция будет неустойчивой: скорректируйте коэффициенты.\n"
-            "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
+        report.warning = kDivergenceWarning;
     }
     return report;
 }
@@ -200,11 +203,7 @@ std::string StabilityAnalyzer::formatReport(const StabilityReport& report,
        << magnitudeToText(report.margin) << "\n";
     os << "  Вердикт: " << sanitizeReportText(report.verdict) << ".\n";
     if (report.hasWarning()) {
-        std::istringstream warning(report.warning);
-        std::string line;
-        while (std::getline(warning, line)) {
-            os << sanitizeReportText(line) << "\n";
-        }
+        os << kDivergenceWarning << "\n";
     }
     return os.str();
 }

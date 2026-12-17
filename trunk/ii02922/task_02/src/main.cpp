@@ -479,12 +479,26 @@ std::string signalTypeName(SignalType type) {
     return "?";
 }
 
+/// Отображаемое имя модели: только константные литералы.
+const char* modelDisplayName(const std::string& model) {
+    if (model == model_ids::kModel11) {
+        return "1.1";
+    }
+    if (model == model_ids::kModel25) {
+        return "2.5";
+    }
+    if (model == model_ids::kModel39) {
+        return "3.9";
+    }
+    return "?";
+}
+
 void printReview(const Options& opt) {
     resetNumberFormat();
     const std::string line(60, '-');
     std::cout << "\n" << line << "\n"
               << " Проверьте параметры расчёта:\n"
-              << "  модель:       " << sanitizeForLog(opt.model) << "\n"
+              << "  модель:       " << modelDisplayName(opt.model) << "\n"
               << "  воздействие:  " << signalTypeName(opt.signal) << "\n";
     if (opt.model != model_ids::kModel39) {
         std::cout << "  a = " << opt.a << "\n";
@@ -500,7 +514,7 @@ void printReview(const Options& opt) {
     if (opt.outPath.empty()) {
         std::cout << "нет\n";
     } else {
-        std::cout << sanitizeForLog(opt.outPath) << "\n";
+        std::cout << "да (путь проверяется при сохранении)\n";
     }
     std::cout << line << "\n";
 }
