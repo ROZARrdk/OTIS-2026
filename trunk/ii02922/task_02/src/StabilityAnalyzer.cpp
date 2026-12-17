@@ -15,8 +15,7 @@ std::string rootToText(const std::complex<double>& z) {
     std::ostringstream os;
     os << std::fixed << std::setprecision(4);
     const double re = z.real();
-    const double im = z.imag();
-    if (std::fabs(im) < 5e-9) {
+    if (const double im = z.imag(); std::fabs(im) < 5e-9) {
         os << re;
     } else {
         os << "(" << re << (im >= 0.0 ? " + " : " - ") << std::fabs(im)
@@ -30,6 +29,26 @@ std::string magnitudeToText(double value) {
     std::ostringstream os;
     os << std::fixed << std::setprecision(4) << value;
     return os.str();
+}
+
+/// Оставить в тексте отчёта только печатные символы из разрешённого набора.
+std::string sanitizeReportText(const std::string& text) {
+    static constexpr char kAllowed[] =
+        " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
+        "abcdefghijklmnopqrstuvwxyz{|}~"
+        "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+        "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+    std::string result;
+    result.reserve(text.size());
+    for (const char c : text) {
+        for (const char ok : kAllowed) {
+            if (c == ok) {
+                result.push_back(ok);
+                break;
+            }
+        }
+    }
+    return result;
 }
 
 }  // namespace
@@ -152,11 +171,11 @@ std::string StabilityAnalyzer::formatReport(const StabilityReport& report,
     std::ostringstream os;
     const std::string title =
         modelName.empty() ? std::string("Модель") : modelName;
-    os << title << ": анализ устойчивости\n";
-    os << "  Критерий: " << report.criterion << "\n";
+    os << sanitizeReportText(title) << ": анализ устойчивости\n";
+    os << "  Критерий: " << sanitizeReportText(report.criterion) << "\n";
 
     if (!report.applicable) {
-        os << "  Вердикт: " << report.verdict << ".\n";
+        os << "  Вердикт: " << sanitizeReportText(report.verdict) << ".\n";
         return os.str();
     }
 
@@ -179,9 +198,13 @@ std::string StabilityAnalyzer::formatReport(const StabilityReport& report,
        << magnitudeToText(report.maxMagnitude) << "\n";
     os << "  Запас устойчивости 1 - |z|max = "
        << magnitudeToText(report.margin) << "\n";
-    os << "  Вердикт: " << report.verdict << ".\n";
+    os << "  Вердикт: " << sanitizeReportText(report.verdict) << ".\n";
     if (report.hasWarning()) {
-        os << report.warning << "\n";
+        std::istringstream warning(report.warning);
+        std::string line;
+        while (std::getline(warning, line)) {
+            os << sanitizeReportText(line) << "\n";
+        }
     }
     return os.str();
 }
