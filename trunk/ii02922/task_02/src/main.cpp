@@ -480,7 +480,7 @@ std::string signalTypeName(SignalType type) {
 }
 
 /// Отображаемое имя модели: только константные литералы.
-const char* modelDisplayName(const std::string& model) {
+const char* modelDisplayName(std::string_view model) {
     if (model == model_ids::kModel11) {
         return "1.1";
     }
