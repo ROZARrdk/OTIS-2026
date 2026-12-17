@@ -1,6 +1,8 @@
 # Библиотека с бизнес-логикой (модели, сигналы, симулятор, анализ
 # устойчивости). Модульные тесты линкуются с ней и проверяют её напрямую.
-add_library(otis_core STATIC
+# Имя уникально в пределах всего репозитория: корневой CMakeLists.txt
+# подключает src/ всех вариантов и лабораторных в одном проекте.
+add_library(otis_lab2_ii02922_core STATIC
     Models.cpp
     InputSignal.cpp
     Model1_1.cpp
@@ -10,16 +12,16 @@ add_library(otis_core STATIC
     StabilityAnalyzer.cpp
 )
 
-target_include_directories(otis_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_include_directories(otis_lab2_ii02922_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
 if(MSVC)
-    target_compile_options(otis_core PRIVATE /W4 /utf-8)
+    target_compile_options(otis_lab2_ii02922_core PRIVATE /W4 /utf-8)
 else()
-    target_compile_options(otis_core PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(otis_lab2_ii02922_core PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
 add_executable(otis_lab2_ii02922 main.cpp)
-target_link_libraries(otis_lab2_ii02922 PRIVATE otis_core)
+target_link_libraries(otis_lab2_ii02922 PRIVATE otis_lab2_ii02922_core)
 
 set_target_properties(otis_lab2_ii02922 PROPERTIES
     CXX_STANDARD 17

@@ -11,7 +11,7 @@ add_executable(otis_tests
 )
 
 target_link_libraries(otis_tests PRIVATE
-    otis_core
+    otis_lab2_ii02922_core
     GTest::gtest
     GTest::gmock
     GTest::gtest_main
