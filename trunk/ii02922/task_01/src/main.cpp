@@ -94,20 +94,28 @@ std::string trim(std::string_view text) {
 /**
  * @brief Подготовить строку для вывода в консоль.
  *
- * Управляющие символы (в том числе перевод строки и возврат каретки)
- * заменяются на '?', а слишком длинные строки обрезаются. Это исключает
- * подмену строк журнала введёнными пользователем данными.
+ * Результат собирается только из символов фиксированного разрешённого
+ * набора (латиница, цифры, знаки пунктуации); управляющие символы, включая
+ * перевод строки и возврат каретки, отбрасываются, а длина ограничивается.
+ * Это исключает подмену строк журнала введёнными пользователем данными.
  */
 std::string sanitizeForLog(const std::string& text) {
+    static constexpr char kAllowed[] =
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 "
+        "._-/\\:;,+=()[]{}<>!?";
     constexpr std::size_t kMaxLength = 64;
     std::string result;
     result.reserve(text.size());
-    for (const unsigned char c : text) {
-        const bool isControl = (c < 0x20U) || (c == 0x7FU);
-        result.push_back(isControl ? '?' : static_cast<char>(c));
-    }
-    if (result.size() > kMaxLength) {
-        result.resize(kMaxLength);
+    for (const char c : text) {
+        if (result.size() >= kMaxLength) {
+            break;
+        }
+        for (const char ok : kAllowed) {
+            if (c == ok) {
+                result.push_back(ok);
+                break;
+            }
+        }
     }
     return result;
 }

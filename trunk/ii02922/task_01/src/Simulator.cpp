@@ -1,6 +1,5 @@
 #include "Simulator.h"
 
-#include <cctype>
 #include <fstream>
 #include <iomanip>
 #include <ostream>
@@ -45,19 +44,27 @@ void Simulator::printTable(std::ostream& os, const std::vector<Sample>& data) {
 }
 
 std::string Simulator::safeOutputPath(const std::string& raw) {
-    std::string name;
-    name.reserve(raw.size());
-    for (const unsigned char c : raw) {
-        if (std::isalnum(c) != 0 || c == '.' || c == '_' || c == '-') {
-            name.push_back(static_cast<char>(c));
+    // Символы разрешённого набора перечисляются константами: очищенная
+    // строка не содержит непосредственно введённых пользователем байтов.
+    static constexpr char kAllowed[] =
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-/\\:";
+    std::string path;
+    path.reserve(raw.size());
+    for (const char c : raw) {
+        for (const char ok : kAllowed) {
+            if (c == ok) {
+                path.push_back(ok);
+                break;
+            }
         }
     }
-    if (name.empty() || name == "." || name == "..") {
+    if (path.empty() || path == "." || path == ".." ||
+        path.find("..") != std::string::npos) {
         throw SimulationError(
-            "Недопустимое имя файла: разрешены буквы, цифры, точка, дефис и "
-            "подчёркивание");
+            "Недопустимый путь к файлу: разрешены латиница, цифры, точка, "
+            "дефис, подчёркивание, разделители каталогов и двоеточие");
     }
-    return name;
+    return path;
 }
 
 void Simulator::writeTable(const std::string& path,
