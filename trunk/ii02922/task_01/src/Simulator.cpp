@@ -1,5 +1,6 @@
 #include "Simulator.h"
 
+#include <cctype>
 #include <fstream>
 #include <iomanip>
 #include <ostream>
@@ -43,11 +44,29 @@ void Simulator::printTable(std::ostream& os, const std::vector<Sample>& data) {
     os << "+------+--------------+--------------+\n";
 }
 
+std::string Simulator::safeOutputPath(const std::string& raw) {
+    std::string name;
+    name.reserve(raw.size());
+    for (const unsigned char c : raw) {
+        if (std::isalnum(c) != 0 || c == '.' || c == '_' || c == '-') {
+            name.push_back(static_cast<char>(c));
+        }
+    }
+    if (name.empty() || name == "." || name == "..") {
+        throw SimulationError(
+            "Недопустимое имя файла: разрешены буквы, цифры, точка, дефис и "
+            "подчёркивание");
+    }
+    return name;
+}
+
 void Simulator::writeTable(const std::string& path,
                            const std::vector<Sample>& data) {
-    std::ofstream out(path);
+    const std::string safePath = safeOutputPath(path);
+    std::ofstream out(safePath);
     if (!out) {
-        throw SimulationError("Не удалось открыть файл для записи: " + path);
+        throw SimulationError("Не удалось открыть файл для записи: " +
+                              safePath);
     }
     out << "tau\tu\ty\n";
     out << std::fixed << std::setprecision(6);

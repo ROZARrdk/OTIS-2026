@@ -30,6 +30,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "InputSignal.h"
@@ -81,13 +82,34 @@ void printUsage() {
 }
 
 /// Убрать пробелы и переводы строк по краям строки.
-std::string trim(const std::string& text) {
+std::string trim(std::string_view text) {
     const std::size_t begin = text.find_first_not_of(" \t\r\n");
-    if (begin == std::string::npos) {
+    if (begin == std::string_view::npos) {
         return {};
     }
     const std::size_t end = text.find_last_not_of(" \t\r\n");
-    return text.substr(begin, end - begin + 1);
+    return std::string(text.substr(begin, end - begin + 1));
+}
+
+/**
+ * @brief Подготовить строку для вывода в консоль.
+ *
+ * Управляющие символы (в том числе перевод строки и возврат каретки)
+ * заменяются на '?', а слишком длинные строки обрезаются. Это исключает
+ * подмену строк журнала введёнными пользователем данными.
+ */
+std::string sanitizeForLog(const std::string& text) {
+    constexpr std::size_t kMaxLength = 64;
+    std::string result;
+    result.reserve(text.size());
+    for (const unsigned char c : text) {
+        const bool isControl = (c < 0x20U) || (c == 0x7FU);
+        result.push_back(isControl ? '?' : static_cast<char>(c));
+    }
+    if (result.size() > kMaxLength) {
+        result.resize(kMaxLength);
+    }
+    return result;
 }
 
 /// Привести строку к нижнему регистру (для команд и названий).
@@ -164,9 +186,7 @@ Options parseOptions(int argc, char** argv) {
     Options opt;
     int i = 1;
     while (i < argc) {
-        const std::string arg = argv[i];
-
-        if (arg == "--help" || arg == "-h") {
+        if (const std::string arg = argv[i]; arg == "--help" || arg == "-h") {
             printUsage();
             std::exit(0);
         } else if (arg == "--model") {
@@ -290,8 +310,9 @@ int runSimulation(const Options& opt) {
     printSummary(data);
 
     if (!opt.outPath.empty()) {
-        Simulator::writeTable(opt.outPath, data);
-        std::cout << "Таблица сохранена в файл: " << opt.outPath << "\n";
+        const std::string safePath = Simulator::safeOutputPath(opt.outPath);
+        Simulator::writeTable(safePath, data);
+        std::cout << "Таблица сохранена в файл: " << safePath << "\n";
     }
     return 0;
 }
@@ -357,8 +378,8 @@ double askDouble(const std::string& prompt, double defaultValue) {
         const std::string text = askLine(prompt, numberToText(defaultValue));
         try {
             return toDouble(text, prompt);
-        } catch (const std::exception&) {
-            std::cout << "  Некорректное число: " << text
+        } catch (const std::invalid_argument&) {
+            std::cout << "  Некорректное число: " << sanitizeForLog(text)
                       << ". Повторите ввод.\n";
         }
     }
@@ -366,8 +387,7 @@ double askDouble(const std::string& prompt, double defaultValue) {
 
 double askPositiveDouble(const std::string& prompt, double defaultValue) {
     for (;;) {
-        const double value = askDouble(prompt, defaultValue);
-        if (value > 0.0) {
+        if (const double value = askDouble(prompt, defaultValue); value > 0.0) {
             return value;
         }
         std::cout << "  Значение должно быть > 0. Повторите ввод.\n";
@@ -386,8 +406,8 @@ int askInt(const std::string& prompt, int defaultValue, int minValue,
                 continue;
             }
             return value;
-        } catch (const std::exception&) {
-            std::cout << "  Некорректное целое: " << text
+        } catch (const std::invalid_argument&) {
+            std::cout << "  Некорректное целое: " << sanitizeForLog(text)
                       << ". Повторите ввод.\n";
         }
     }
@@ -414,7 +434,7 @@ std::string askModel() {
         if (choice == "3" || choice == "3.9") {
             return "3.9";
         }
-        std::cout << "  Неизвестная модель: " << choice
+        std::cout << "  Неизвестная модель: " << sanitizeForLog(choice)
                   << ". Введите 1, 2 или 3.\n";
     }
 }
@@ -439,8 +459,8 @@ SignalType askSignal() {
         }
         try {
             return parseSignalType(choice);
-        } catch (const std::exception&) {
-            std::cout << "  Неизвестное воздействие: " << choice
+        } catch (const std::invalid_argument&) {
+            std::cout << "  Неизвестное воздействие: " << sanitizeForLog(choice)
                       << ". Введите 1, 2 или 3.\n";
         }
     }
@@ -463,7 +483,7 @@ void printReview(const Options& opt) {
     const std::string line(60, '-');
     std::cout << "\n" << line << "\n"
               << " Проверьте параметры расчёта:\n"
-              << "  модель:       " << opt.model << "\n"
+              << "  модель:       " << sanitizeForLog(opt.model) << "\n"
               << "  воздействие:  " << signalTypeName(opt.signal) << "\n";
     if (opt.model != "3.9") {
         std::cout << "  a = " << opt.a << "\n";
@@ -475,9 +495,13 @@ void printReview(const Options& opt) {
     if (opt.signal == SignalType::Harmonic) {
         std::cout << "  omega = " << opt.omega << "\n";
     }
-    std::cout << "  сохранение в файл: "
-              << (opt.outPath.empty() ? "нет" : opt.outPath) << "\n"
-              << line << "\n";
+    std::cout << "  сохранение в файл: ";
+    if (opt.outPath.empty()) {
+        std::cout << "нет\n";
+    } else {
+        std::cout << sanitizeForLog(opt.outPath) << "\n";
+    }
+    std::cout << line << "\n";
 }
 
 /// Полный диалог ввода параметров с подтверждением.
@@ -532,15 +556,22 @@ Options gatherInteractiveOptions() {
     }
 }
 
+/// Один расчёт в интерактивном режиме; ошибки не прерывают диалог.
+void runInteractiveOnce(const Options& opt) {
+    try {
+        runSimulation(opt);
+    } catch (const SimulationError& e) {
+        std::cerr << "\nОшибка расчёта: " << e.what() << "\n";
+    } catch (const std::invalid_argument& e) {
+        std::cerr << "\nОшибка расчёта: " << e.what() << "\n";
+    }
+}
+
 int runInteractive() {
     try {
         for (;;) {
             const Options opt = gatherInteractiveOptions();
-            try {
-                runSimulation(opt);
-            } catch (const std::exception& e) {
-                std::cerr << "\nОшибка расчёта: " << e.what() << "\n";
-            }
+            runInteractiveOnce(opt);
             if (!askYesNo("\nВыполнить ещё один расчёт?", false)) {
                 break;
             }
@@ -562,11 +593,10 @@ int main(int argc, char** argv) {
     SetConsoleCP(CP_UTF8);
 #endif
 
-    const bool interactive =
-        argc == 1 ||
-        (argc == 2 && std::string(argv[1]) == "--interactive");
-
-    if (interactive) {
+    if (const bool interactive =
+            argc == 1 ||
+            (argc == 2 && std::string(argv[1]) == "--interactive");
+        interactive) {
         try {
             return runInteractive();
         } catch (const std::exception& e) {

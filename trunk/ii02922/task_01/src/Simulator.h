@@ -11,8 +11,7 @@
 /// Ошибка симуляции: некорректные параметры или невозможность сохранить таблицу.
 class SimulationError : public std::runtime_error {
 public:
-    explicit SimulationError(const std::string& message)
-        : std::runtime_error(message) {}
+    using std::runtime_error::runtime_error;
 };
 
 /// Одна строка таблицы результатов.
@@ -38,6 +37,18 @@ public:
     /// Сохранить таблицу в текстовый файл (табуляция, без CSV).
     static void writeTable(const std::string& path,
                            const std::vector<Sample>& data);
+
+    /**
+     * @brief Проверить имя файла и вернуть безопасный путь для записи.
+     *
+     * Разрешены только буквы, цифры, точка, дефис и подчёркивание, поэтому
+     * результат не может содержать разделители каталогов или переходы
+     * вида "..", то есть запись всегда выполняется в текущий каталог.
+     * @param raw имя файла, введённое пользователем.
+     * @return очищенное имя файла.
+     * @throw SimulationError если после очистки имя пустое.
+     */
+    static std::string safeOutputPath(const std::string& raw);
 
 private:
     Model& model_;
