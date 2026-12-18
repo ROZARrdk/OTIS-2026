@@ -1,6 +1,5 @@
 #pragma once
 
-#include <memory>
 #include <string>
 
 /// Типы входных воздействий, требуемые заданием.
@@ -58,11 +57,3 @@ private:
     double amplitude_;
     double omega_;
 };
-
-/// Разбор имени сигнала из командной строки.
-SignalType parseSignalType(const std::string& text);
-
-/// Фабрика входных воздействий.
-std::unique_ptr<InputSignal> makeSignal(SignalType type,
-                                        double amplitude = 1.0,
-                                        double omega = 1.0);

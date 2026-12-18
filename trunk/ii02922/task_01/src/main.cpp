@@ -34,11 +34,15 @@
 #include <vector>
 
 #include "InputSignal.h"
-#include "Model1_1.h"
-#include "Model2_5.h"
-#include "Model3_9.h"
+#include "Model.h"
+#include "ModelFactory.h"
+#include "OutputPathSanitizer.h"
+#include "SignalFactory.h"
+#include "SimulationTable.h"
 #include "Simulator.h"
 #include "StabilityAnalyzer.h"
+#include "TableFileWriter.h"
+#include "TablePrinter.h"
 
 #ifdef _WIN32
 #ifndef NOMINMAX
@@ -200,7 +204,7 @@ Options parseOptions(int argc, char** argv) {
         } else if (arg == "--model") {
             opt.model = nextValue(i, argc, argv, arg);
         } else if (arg == "--signal") {
-            opt.signal = parseSignalType(nextValue(i, argc, argv, arg));
+            opt.signal = SignalFactory::parse(nextValue(i, argc, argv, arg));
         } else if (arg == "--steps") {
             opt.steps = toInt(nextValue(i, argc, argv, arg), arg);
         } else if (arg == "--a") {
@@ -222,20 +226,6 @@ Options parseOptions(int argc, char** argv) {
         ++i;
     }
     return opt;
-}
-
-std::unique_ptr<Model> makeModel(const std::string& id, double a, double b) {
-    if (id == "1.1") {
-        return std::make_unique<Model1_1>(a, b);
-    }
-    if (id == "2.5") {
-        return std::make_unique<Model2_5>(a, b);
-    }
-    if (id == "3.9") {
-        return std::make_unique<Model3_9>(b);
-    }
-    throw std::invalid_argument("Неизвестная модель: " + id +
-                                " (доступны 1.1, 2.5, 3.9)");
 }
 
 /// Вернуть обычный формат вывода чисел (после таблицы мог остаться fixed).
@@ -290,36 +280,32 @@ void printStability(const Model& model) {
     }
 }
 
-void printSummary(const std::vector<Sample>& data) {
-    double minY = data.front().y;
-    double maxY = data.front().y;
-    for (const Sample& s : data) {
-        if (s.y < minY) minY = s.y;
-        if (s.y > maxY) maxY = s.y;
-    }
+void printSummary(const SimulationTable& table) {
     std::cout << std::fixed << std::setprecision(4);
-    std::cout << "Итог: y_min = " << minY << ", y_max = " << maxY
-              << ", y(конечное) = " << data.back().y << "\n";
+    std::cout << "Итог: y_min = " << table.minOutput()
+              << ", y_max = " << table.maxOutput()
+              << ", y(конечное) = " << table.finalOutput() << "\n";
 }
 
 /// Один полный расчёт по готовым параметрам.
 int runSimulation(const Options& opt) {
-    std::unique_ptr<Model> model = makeModel(opt.model, opt.a, opt.b);
+    std::unique_ptr<Model> model =
+        ModelFactory::create(opt.model, opt.a, opt.b);
     const std::unique_ptr<InputSignal> signal =
-        makeSignal(opt.signal, opt.amplitude, opt.omega);
+        SignalFactory::create(opt.signal, opt.amplitude, opt.omega);
 
     printHeader(opt, *model, *signal);
     printStability(*model);
 
     Simulator simulator(*model, *signal, opt.dt);
-    const std::vector<Sample> data = simulator.run(opt.steps);
+    const SimulationTable table = simulator.run(opt.steps);
 
-    Simulator::printTable(std::cout, data);
-    printSummary(data);
+    TablePrinter::print(std::cout, table);
+    printSummary(table);
 
     if (!opt.outPath.empty()) {
-        const std::string safePath = Simulator::safeOutputPath(opt.outPath);
-        Simulator::writeTable(safePath, data);
+        const std::string safePath = OutputPathSanitizer::sanitize(opt.outPath);
+        TableFileWriter::write(safePath, table);
         std::cout << "Таблица сохранена в файл: " << safePath << "\n";
     }
     return 0;
@@ -466,7 +452,7 @@ SignalType askSignal() {
             return SignalType::Harmonic;
         }
         try {
-            return parseSignalType(choice);
+            return SignalFactory::parse(choice);
         } catch (const std::invalid_argument&) {
             std::cout << "  Неизвестное воздействие: " << sanitizeForLog(choice)
                       << ". Введите 1, 2 или 3.\n";

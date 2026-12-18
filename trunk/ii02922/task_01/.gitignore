@@ -1,14 +1,23 @@
 # Сборочные артефакты
 build/
 build-*/
+build_tests/
 out/
+coverage.txt
+coverage.html
+coverage.*.html
+coverage_report/
 
 # Данные графиков и временные файлы
 build/plot_data/
 *.exe
 *.obj
 *.o
+*.a
 *.pdb
+*.gcda
+*.gcno
+*.gcov
 
 # Python
 __pycache__/
