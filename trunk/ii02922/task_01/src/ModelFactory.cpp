@@ -6,7 +6,7 @@
 #include "Model2_5.h"
 #include "Model3_9.h"
 
-std::unique_ptr<Model> ModelFactory::create(const std::string& id, double a,
+std::unique_ptr<Model> ModelFactory::create(std::string_view id, double a,
                                             double b) {
     if (id == "1.1") {
         return std::make_unique<Model1_1>(a, b);

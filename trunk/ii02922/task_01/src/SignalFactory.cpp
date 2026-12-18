@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-SignalType SignalFactory::parse(const std::string& text) {
+SignalType SignalFactory::parse(std::string_view text) {
     if (text == "step" || text == "ступенчатое") {
         return SignalType::Step;
     }
