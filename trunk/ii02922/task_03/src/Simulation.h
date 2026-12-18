@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iosfwd>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -11,6 +12,12 @@
  * @file Simulation.h
  * @brief Симуляция замкнутой системы «объект + ПИД-регулятор».
  */
+
+/// Ошибка ЛР3: некорректные данные или невозможность сохранить результаты.
+class SimulationError : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
 
 /// Режим проведения симуляции.
 enum class SimulationMode {

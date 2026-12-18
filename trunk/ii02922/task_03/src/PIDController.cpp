@@ -30,12 +30,7 @@ PIDController::PIDController(double kp, double ki, double kd, double dt,
       kd_(kd),
       dt_(dt),
       uMin_(uMin),
-      uMax_(uMax),
-      uPrev_(0.0),
-      ePrev1_(0.0),
-      ePrev2_(0.0),
-      lastDelta_(0.0),
-      saturated_(false) {
+      uMax_(uMax) {
     validateFinite(kp, "Kp");
     validateFinite(ki, "Ki");
     validateFinite(kd, "Kd");

@@ -1,5 +1,6 @@
 var Simulation_8h =
 [
+    [ "SimulationError", "classSimulationError.html", null ],
     [ "SimulationRequest", "structSimulationRequest.html", "structSimulationRequest" ],
     [ "SimulationSample", "structSimulationSample.html", "structSimulationSample" ],
     [ "QualityMetrics", "structQualityMetrics.html", "structQualityMetrics" ],

@@ -7,6 +7,7 @@
 #include <limits>
 #include <ostream>
 #include <stdexcept>
+#include <string_view>
 
 std::string ClosedLoopSimulator::modeName(SimulationMode mode) {
     return mode == SimulationMode::FixedSteps ? "A (fixed steps)"
@@ -38,11 +39,11 @@ SimulationResult ClosedLoopSimulator::run(Model& plant,
     SimulationResult result;
     std::vector<SimulationSample>& samples = result.samples;
 
-    const int reserveCount =
-        request.mode == SimulationMode::FixedSteps
-            ? std::min(request.steps, 1000000) + 1
-            : std::min(request.maxSteps, 1000000) + 1;
-    if (reserveCount > 0) {
+    if (const int reserveCount =
+            request.mode == SimulationMode::FixedSteps
+                ? std::min(request.steps, 1000000) + 1
+                : std::min(request.maxSteps, 1000000) + 1;
+        reserveCount > 0) {
         samples.reserve(static_cast<std::size_t>(reserveCount));
     }
 
@@ -50,7 +51,7 @@ SimulationResult ClosedLoopSimulator::run(Model& plant,
     const int tauLimit =
         request.mode == SimulationMode::FixedSteps ? request.steps : request.maxSteps;
 
-    for (int tau = 0;; ++tau) {
+    for (int tau = 0; tau <= tauLimit; ++tau) {
         const double e = request.setpoint - y;
 
         // В режиме Б такт, на котором ошибка вошла в допуск, ещё попадает
@@ -66,10 +67,9 @@ SimulationResult ClosedLoopSimulator::run(Model& plant,
             result.stoppedByEpsilon = true;
             break;
         }
-        if (tau >= tauLimit) {
-            break;
+        if (tau < tauLimit) {
+            y = plant.step(u, request.dt);
         }
-        y = plant.step(u, request.dt);
     }
 
     result.stepsExecuted = samples.back().tau;
@@ -141,21 +141,18 @@ void SimulationResult::printTable(std::ostream& os) const {
 std::string safeOutputPath(const std::string& raw) {
     // Символы разрешённого набора перечисляются константами: очищенная
     // строка не содержит непосредственно введённых пользователем байтов.
-    static constexpr char kAllowed[] =
+    static constexpr std::string_view kAllowed =
         R"(abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-/\:)";
     std::string path;
     path.reserve(raw.size());
     for (const char c : raw) {
-        for (const char ok : kAllowed) {
-            if (c == ok) {
-                path.push_back(ok);
-                break;
-            }
+        if (kAllowed.find(c) != std::string_view::npos) {
+            path.push_back(c);
         }
     }
     if (path.empty() || path == "." || path == ".." ||
         path.find("..") != std::string::npos) {
-        throw std::runtime_error(
+        throw SimulationError(
             "Недопустимый путь к файлу: разрешены латиница, цифры, точка, "
             "дефис, подчёркивание, разделители каталогов и двоеточие");
     }
@@ -166,8 +163,8 @@ void SimulationResult::writeCsv(const std::string& path) const {
     const std::string safePath = safeOutputPath(path);
     std::ofstream out(safePath);
     if (!out) {
-        throw std::runtime_error("Не удалось открыть CSV-файл для записи: " +
-                                 safePath);
+        throw SimulationError("Не удалось открыть CSV-файл для записи: " +
+                              safePath);
     }
     out << "t;w;e;u;y\n";
     out << std::fixed << std::setprecision(6);
@@ -176,6 +173,6 @@ void SimulationResult::writeCsv(const std::string& path) const {
             << s.control << ';' << s.output << '\n';
     }
     if (!out) {
-        throw std::runtime_error("Ошибка записи CSV-файла: " + safePath);
+        throw SimulationError("Ошибка записи CSV-файла: " + safePath);
     }
 }

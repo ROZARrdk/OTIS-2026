@@ -190,15 +190,15 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a1be3ab928d779f3d72ee0549c5c39428"><td class="mdescLeft">&#160;</td><td class="mdescRight">Нижняя граница управления.  <br /></td></tr>
 <tr class="memitem:a0530dba0bf2af777d2fd9e0cf2111905" id="r_a0530dba0bf2af777d2fd9e0cf2111905"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a0530dba0bf2af777d2fd9e0cf2111905">uMax_</a></td></tr>
 <tr class="memdesc:a0530dba0bf2af777d2fd9e0cf2111905"><td class="mdescLeft">&#160;</td><td class="mdescRight">Верхняя граница управления.  <br /></td></tr>
-<tr class="memitem:aef1861ddb716101eb455cea986028fd7" id="r_aef1861ddb716101eb455cea986028fd7"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aef1861ddb716101eb455cea986028fd7">uPrev_</a></td></tr>
+<tr class="memitem:aef1861ddb716101eb455cea986028fd7" id="r_aef1861ddb716101eb455cea986028fd7"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aef1861ddb716101eb455cea986028fd7">uPrev_</a> = 0.0</td></tr>
 <tr class="memdesc:aef1861ddb716101eb455cea986028fd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">\(u(k-1)\).  <br /></td></tr>
-<tr class="memitem:a7df8fb3ed3b7658049d5da52ba5b7e8e" id="r_a7df8fb3ed3b7658049d5da52ba5b7e8e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a7df8fb3ed3b7658049d5da52ba5b7e8e">ePrev1_</a></td></tr>
+<tr class="memitem:a7df8fb3ed3b7658049d5da52ba5b7e8e" id="r_a7df8fb3ed3b7658049d5da52ba5b7e8e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a7df8fb3ed3b7658049d5da52ba5b7e8e">ePrev1_</a> = 0.0</td></tr>
 <tr class="memdesc:a7df8fb3ed3b7658049d5da52ba5b7e8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">\(e(k-1)\).  <br /></td></tr>
-<tr class="memitem:a8b550efa226104e03e59bb4a304aa5cc" id="r_a8b550efa226104e03e59bb4a304aa5cc"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8b550efa226104e03e59bb4a304aa5cc">ePrev2_</a></td></tr>
+<tr class="memitem:a8b550efa226104e03e59bb4a304aa5cc" id="r_a8b550efa226104e03e59bb4a304aa5cc"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8b550efa226104e03e59bb4a304aa5cc">ePrev2_</a> = 0.0</td></tr>
 <tr class="memdesc:a8b550efa226104e03e59bb4a304aa5cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">\(e(k-2)\).  <br /></td></tr>
-<tr class="memitem:a25bb532411c8ff6bbb240adccaf12874" id="r_a25bb532411c8ff6bbb240adccaf12874"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a25bb532411c8ff6bbb240adccaf12874">lastDelta_</a></td></tr>
+<tr class="memitem:a25bb532411c8ff6bbb240adccaf12874" id="r_a25bb532411c8ff6bbb240adccaf12874"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a25bb532411c8ff6bbb240adccaf12874">lastDelta_</a> = 0.0</td></tr>
 <tr class="memdesc:a25bb532411c8ff6bbb240adccaf12874"><td class="mdescLeft">&#160;</td><td class="mdescRight">Последнее приращение \(\Delta u(k)\).  <br /></td></tr>
-<tr class="memitem:ac5792996a3542210cd4bfcae33ee49d2" id="r_ac5792996a3542210cd4bfcae33ee49d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac5792996a3542210cd4bfcae33ee49d2">saturated_</a></td></tr>
+<tr class="memitem:ac5792996a3542210cd4bfcae33ee49d2" id="r_ac5792996a3542210cd4bfcae33ee49d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac5792996a3542210cd4bfcae33ee49d2">saturated_</a> = false</td></tr>
 <tr class="memdesc:ac5792996a3542210cd4bfcae33ee49d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Флаг насыщения на последнем шаге.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -279,7 +279,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00026">26</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="PIDController_8h_source.html#l00080">dt()</a>, <a class="el" href="PIDController_8h_source.html#l00102">dt_</a>, <a class="el" href="PIDController_8h_source.html#l00106">ePrev1_</a>, <a class="el" href="PIDController_8h_source.html#l00107">ePrev2_</a>, <a class="el" href="PIDController_8h_source.html#l00079">kd()</a>, <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>, <a class="el" href="PIDController_8h_source.html#l00078">ki()</a>, <a class="el" href="PIDController_8h_source.html#l00100">ki_</a>, <a class="el" href="PIDController_8h_source.html#l00077">kp()</a>, <a class="el" href="PIDController_8h_source.html#l00099">kp_</a>, <a class="el" href="PIDController_8h_source.html#l00108">lastDelta_</a>, <a class="el" href="PIDController_8h_source.html#l00109">saturated_</a>, <a class="el" href="PIDController_8h_source.html#l00082">uMax()</a>, <a class="el" href="PIDController_8h_source.html#l00104">uMax_</a>, <a class="el" href="PIDController_8h_source.html#l00081">uMin()</a>, <a class="el" href="PIDController_8h_source.html#l00103">uMin_</a>, <a class="el" href="PIDController_8h_source.html#l00105">uPrev_</a>, and <a class="el" href="PIDController_8cpp_source.html#l00046">validateFinite()</a>.</p>
+<p class="reference">References <a class="el" href="PIDController_8h_source.html#l00080">dt()</a>, <a class="el" href="PIDController_8h_source.html#l00102">dt_</a>, <a class="el" href="PIDController_8h_source.html#l00079">kd()</a>, <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>, <a class="el" href="PIDController_8h_source.html#l00078">ki()</a>, <a class="el" href="PIDController_8h_source.html#l00100">ki_</a>, <a class="el" href="PIDController_8h_source.html#l00077">kp()</a>, <a class="el" href="PIDController_8h_source.html#l00099">kp_</a>, <a class="el" href="PIDController_8h_source.html#l00082">uMax()</a>, <a class="el" href="PIDController_8h_source.html#l00104">uMax_</a>, <a class="el" href="PIDController_8h_source.html#l00081">uMin()</a>, <a class="el" href="PIDController_8h_source.html#l00103">uMin_</a>, and <a class="el" href="PIDController_8cpp_source.html#l00041">validateFinite()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="test__pid_8cpp_source.html#l00043">TEST()</a>.</p>
 
@@ -315,7 +315,7 @@ Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00102">dt_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00075">setDt()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00070">setDt()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
 
 </div>
 </div>
@@ -348,7 +348,7 @@ Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00060">setGains()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00055">setGains()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
 
 </div>
 </div>
@@ -381,7 +381,7 @@ Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00100">ki_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00060">setGains()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00055">setGains()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
 
 </div>
 </div>
@@ -414,7 +414,7 @@ Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00099">kp_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00060">setGains()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00055">setGains()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
 
 </div>
 </div>
@@ -535,7 +535,7 @@ Private Attributes</h2></td></tr>
 <p>Установившиеся значения коэффициентов из инкрементальной формы. </p>
 <p>\(q_0 = K_p + K_i\Delta t + K_d/\Delta t\). </p>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00106">106</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00101">101</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00102">dt_</a>, <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>, <a class="el" href="PIDController_8h_source.html#l00100">ki_</a>, and <a class="el" href="PIDController_8h_source.html#l00099">kp_</a>.</p>
 
@@ -560,7 +560,7 @@ Private Attributes</h2></td></tr>
 
 <p>\(q_1 = -K_p - 2K_d/\Delta t\). </p>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00110">110</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00105">105</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00102">dt_</a>, <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>, and <a class="el" href="PIDController_8h_source.html#l00099">kp_</a>.</p>
 
@@ -585,7 +585,7 @@ Private Attributes</h2></td></tr>
 
 <p>\(q_2 = K_d/\Delta t\). </p>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00114">114</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00109">109</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00102">dt_</a>, and <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>.</p>
 
@@ -610,11 +610,11 @@ Private Attributes</h2></td></tr>
 
 <p>Сбросить внутреннее состояние регулятора в начальное (нулевое). </p>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00052">52</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00047">47</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00106">ePrev1_</a>, <a class="el" href="PIDController_8h_source.html#l00107">ePrev2_</a>, <a class="el" href="PIDController_8h_source.html#l00108">lastDelta_</a>, <a class="el" href="PIDController_8h_source.html#l00109">saturated_</a>, and <a class="el" href="PIDController_8h_source.html#l00105">uPrev_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Simulation_8cpp_source.html#l00016">ClosedLoopSimulator::run()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00232">TEST()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Simulation_8cpp_source.html#l00017">ClosedLoopSimulator::run()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00232">TEST()</a>.</p>
 
 </div>
 </div>
@@ -674,7 +674,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00075">75</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00070">70</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00080">dt()</a>, and <a class="el" href="PIDController_8h_source.html#l00102">dt_</a>.</p>
 
@@ -708,9 +708,9 @@ Private Attributes</h2></td></tr>
 
 <p>Изменить коэффициенты \(K_p, K_i, K_d\) без сброса состояния. </p>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00060">60</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00055">55</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="PIDController_8h_source.html#l00079">kd()</a>, <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>, <a class="el" href="PIDController_8h_source.html#l00078">ki()</a>, <a class="el" href="PIDController_8h_source.html#l00100">ki_</a>, <a class="el" href="PIDController_8h_source.html#l00077">kp()</a>, <a class="el" href="PIDController_8h_source.html#l00099">kp_</a>, and <a class="el" href="PIDController_8cpp_source.html#l00046">validateFinite()</a>.</p>
+<p class="reference">References <a class="el" href="PIDController_8h_source.html#l00079">kd()</a>, <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>, <a class="el" href="PIDController_8h_source.html#l00078">ki()</a>, <a class="el" href="PIDController_8h_source.html#l00100">ki_</a>, <a class="el" href="PIDController_8h_source.html#l00077">kp()</a>, <a class="el" href="PIDController_8h_source.html#l00099">kp_</a>, and <a class="el" href="PIDController_8cpp_source.html#l00041">validateFinite()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
 
@@ -743,7 +743,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00069">69</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00064">64</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00082">uMax()</a>, <a class="el" href="PIDController_8h_source.html#l00104">uMax_</a>, <a class="el" href="PIDController_8h_source.html#l00081">uMin()</a>, and <a class="el" href="PIDController_8h_source.html#l00103">uMin_</a>.</p>
 
@@ -780,9 +780,9 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Управляющее воздействие \(u(k)\) с учётом ограничений. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00080">80</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00075">75</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">References <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="test__pid_8cpp_source.html#l00181">TEST()</a>.</p>
 
@@ -812,11 +812,11 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Управляющее воздействие \(u(k)\) с учётом ограничений. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00084">84</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00079">79</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00102">dt_</a>, <a class="el" href="PIDController_8h_source.html#l00106">ePrev1_</a>, <a class="el" href="PIDController_8h_source.html#l00107">ePrev2_</a>, <a class="el" href="PIDController_8h_source.html#l00101">kd_</a>, <a class="el" href="PIDController_8h_source.html#l00100">ki_</a>, <a class="el" href="PIDController_8h_source.html#l00099">kp_</a>, <a class="el" href="PIDController_8h_source.html#l00108">lastDelta_</a>, <a class="el" href="PIDController_8h_source.html#l00109">saturated_</a>, <a class="el" href="PIDController_8h_source.html#l00104">uMax_</a>, <a class="el" href="PIDController_8h_source.html#l00103">uMin_</a>, and <a class="el" href="PIDController_8h_source.html#l00105">uPrev_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Simulation_8cpp_source.html#l00016">ClosedLoopSimulator::run()</a>, <a class="el" href="PIDController_8cpp_source.html#l00080">step()</a>, <a class="el" href="test__pid_8cpp_source.html#l00213">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00197">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00118">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00130">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00109">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00100">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00161">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00232">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00181">TEST()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Simulation_8cpp_source.html#l00017">ClosedLoopSimulator::run()</a>, <a class="el" href="PIDController_8cpp_source.html#l00075">step()</a>, <a class="el" href="test__pid_8cpp_source.html#l00213">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00197">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00118">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00130">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00109">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00100">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00161">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00232">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00181">TEST()</a>.</p>
 
 </div>
 </div>
@@ -849,7 +849,7 @@ Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00104">uMax_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00069">setLimits()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00064">setLimits()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
 
 </div>
 </div>
@@ -882,7 +882,7 @@ Private Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="PIDController_8h_source.html#l00103">uMin_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00069">setLimits()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00064">setLimits()</a>, <a class="el" href="test__pid_8cpp_source.html#l00027">TEST()</a>, and <a class="el" href="test__pid_8cpp_source.html#l00066">TEST()</a>.</p>
 
 </div>
 </div>
@@ -915,9 +915,9 @@ Private Attributes</h2></td></tr>
 
 <p>Проверка конечности числа. </p>
 
-<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00046">46</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PIDController_8cpp_source.html#l00041">41</a> of file <a class="el" href="PIDController_8cpp_source.html">PIDController.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00060">setGains()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00055">setGains()</a>.</p>
 
 </div>
 </div>
@@ -946,7 +946,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00102">102</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00080">dt()</a>, <a class="el" href="PIDController_8cpp_source.html#l00106">q0()</a>, <a class="el" href="PIDController_8cpp_source.html#l00110">q1()</a>, <a class="el" href="PIDController_8cpp_source.html#l00114">q2()</a>, <a class="el" href="PIDController_8cpp_source.html#l00075">setDt()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00080">dt()</a>, <a class="el" href="PIDController_8cpp_source.html#l00101">q0()</a>, <a class="el" href="PIDController_8cpp_source.html#l00105">q1()</a>, <a class="el" href="PIDController_8cpp_source.html#l00109">q2()</a>, <a class="el" href="PIDController_8cpp_source.html#l00070">setDt()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>
@@ -960,7 +960,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double PIDController::ePrev1_</td>
+          <td class="memname">double PIDController::ePrev1_ = 0.0</td>
         </tr>
       </table>
   </td>
@@ -974,7 +974,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00106">106</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00089">lastError()</a>, <a class="el" href="PIDController_8cpp_source.html#l00052">reset()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8h_source.html#l00089">lastError()</a>, <a class="el" href="PIDController_8cpp_source.html#l00047">reset()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>
@@ -988,7 +988,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double PIDController::ePrev2_</td>
+          <td class="memname">double PIDController::ePrev2_ = 0.0</td>
         </tr>
       </table>
   </td>
@@ -1002,7 +1002,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00107">107</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00052">reset()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00047">reset()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>
@@ -1030,7 +1030,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00101">101</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00079">kd()</a>, <a class="el" href="PIDController_8cpp_source.html#l00106">q0()</a>, <a class="el" href="PIDController_8cpp_source.html#l00110">q1()</a>, <a class="el" href="PIDController_8cpp_source.html#l00114">q2()</a>, <a class="el" href="PIDController_8cpp_source.html#l00060">setGains()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00079">kd()</a>, <a class="el" href="PIDController_8cpp_source.html#l00101">q0()</a>, <a class="el" href="PIDController_8cpp_source.html#l00105">q1()</a>, <a class="el" href="PIDController_8cpp_source.html#l00109">q2()</a>, <a class="el" href="PIDController_8cpp_source.html#l00055">setGains()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>
@@ -1058,7 +1058,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00100">100</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00078">ki()</a>, <a class="el" href="PIDController_8cpp_source.html#l00106">q0()</a>, <a class="el" href="PIDController_8cpp_source.html#l00060">setGains()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00078">ki()</a>, <a class="el" href="PIDController_8cpp_source.html#l00101">q0()</a>, <a class="el" href="PIDController_8cpp_source.html#l00055">setGains()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>
@@ -1086,7 +1086,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00099">99</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00077">kp()</a>, <a class="el" href="PIDController_8cpp_source.html#l00106">q0()</a>, <a class="el" href="PIDController_8cpp_source.html#l00110">q1()</a>, <a class="el" href="PIDController_8cpp_source.html#l00060">setGains()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00077">kp()</a>, <a class="el" href="PIDController_8cpp_source.html#l00101">q0()</a>, <a class="el" href="PIDController_8cpp_source.html#l00105">q1()</a>, <a class="el" href="PIDController_8cpp_source.html#l00055">setGains()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>
@@ -1100,7 +1100,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double PIDController::lastDelta_</td>
+          <td class="memname">double PIDController::lastDelta_ = 0.0</td>
         </tr>
       </table>
   </td>
@@ -1114,7 +1114,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00108">108</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00087">lastDelta()</a>, <a class="el" href="PIDController_8cpp_source.html#l00052">reset()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8h_source.html#l00087">lastDelta()</a>, <a class="el" href="PIDController_8cpp_source.html#l00047">reset()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>
@@ -1128,7 +1128,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool PIDController::saturated_</td>
+          <td class="memname">bool PIDController::saturated_ = false</td>
         </tr>
       </table>
   </td>
@@ -1142,7 +1142,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00109">109</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00052">reset()</a>, <a class="el" href="PIDController_8h_source.html#l00091">saturated()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00047">reset()</a>, <a class="el" href="PIDController_8h_source.html#l00091">saturated()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>
@@ -1170,7 +1170,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00104">104</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00069">setLimits()</a>, <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>, and <a class="el" href="PIDController_8h_source.html#l00082">uMax()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00064">setLimits()</a>, <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>, and <a class="el" href="PIDController_8h_source.html#l00082">uMax()</a>.</p>
 
 </div>
 </div>
@@ -1198,7 +1198,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00103">103</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00069">setLimits()</a>, <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>, and <a class="el" href="PIDController_8h_source.html#l00081">uMin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8cpp_source.html#l00064">setLimits()</a>, <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>, and <a class="el" href="PIDController_8h_source.html#l00081">uMin()</a>.</p>
 
 </div>
 </div>
@@ -1212,7 +1212,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double PIDController::uPrev_</td>
+          <td class="memname">double PIDController::uPrev_ = 0.0</td>
         </tr>
       </table>
   </td>
@@ -1226,7 +1226,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PIDController_8h_source.html#l00105">105</a> of file <a class="el" href="PIDController_8h_source.html">PIDController.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PIDController_8cpp_source.html#l00026">PIDController()</a>, <a class="el" href="PIDController_8h_source.html#l00085">lastOutput()</a>, <a class="el" href="PIDController_8cpp_source.html#l00052">reset()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00084">stepError()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PIDController_8h_source.html#l00085">lastOutput()</a>, <a class="el" href="PIDController_8cpp_source.html#l00047">reset()</a>, and <a class="el" href="PIDController_8cpp_source.html#l00079">stepError()</a>.</p>
 
 </div>
 </div>

@@ -102,11 +102,11 @@ private:
     double dt_;      ///< Шаг квантования.
     double uMin_;    ///< Нижняя граница управления.
     double uMax_;    ///< Верхняя граница управления.
-    double uPrev_;   ///< @f$u(k-1)@f$.
-    double ePrev1_;  ///< @f$e(k-1)@f$.
-    double ePrev2_;  ///< @f$e(k-2)@f$.
-    double lastDelta_;    ///< Последнее приращение @f$\Delta u(k)@f$.
-    bool saturated_;      ///< Флаг насыщения на последнем шаге.
+    double uPrev_ = 0.0;   ///< @f$u(k-1)@f$.
+    double ePrev1_ = 0.0;  ///< @f$e(k-1)@f$.
+    double ePrev2_ = 0.0;  ///< @f$e(k-2)@f$.
+    double lastDelta_ = 0.0;  ///< Последнее приращение @f$\Delta u(k)@f$.
+    bool saturated_ = false;  ///< Флаг насыщения на последнем шаге.
 
     /// Проверка конечности числа.
     static void validateFinite(double value, const std::string& name);

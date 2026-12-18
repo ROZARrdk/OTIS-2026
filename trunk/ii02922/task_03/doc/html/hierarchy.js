@@ -15,6 +15,7 @@ var hierarchy =
     [ "PIDController", "classPIDController.html", null ],
     [ "QualityMetrics", "structQualityMetrics.html", null ],
     [ "std::runtime_error", null, [
+      [ "SimulationError", "classSimulationError.html", null ],
       [ "SimulationError", "classSimulationError.html", null ]
     ] ],
     [ "Sample", "structSample.html", null ],

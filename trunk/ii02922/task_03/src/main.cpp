@@ -9,6 +9,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "AutoTuner.h"
@@ -90,8 +91,8 @@ void ensureDirectory(const std::string& path) {
     std::error_code ec;
     fs::create_directories(path, ec);
     if (ec) {
-        throw std::runtime_error("Не удалось создать каталог " + path + ": " +
-                                 ec.message());
+        throw SimulationError("Не удалось создать каталог " + path + ": " +
+                              ec.message());
     }
 }
 
@@ -130,7 +131,7 @@ std::string criterionTitleRu(TuningCriterion criterion) {
 }
 
 /// Отображаемое имя этапа настройки: только константные литералы.
-const char* stageDisplayName(const std::string& stage) {
+const char* stageDisplayName(std::string_view stage) {
     if (stage == "P: Kp") {
         return "P: Kp";
     }
@@ -177,8 +178,8 @@ void writeTuningTrace(const std::string& path, const TuningResult& result) {
     const std::string safePath = safeOutputPath(path);
     std::ofstream out(safePath);
     if (!out) {
-        throw std::runtime_error("Не удалось открыть файл трассировки: " +
-                                 safePath);
+        throw SimulationError("Не удалось открыть файл трассировки: " +
+                              safePath);
     }
     out << "stage_index;stage;kp;ki;kd;value;overshoot_percent;settling_step;"
            "settling_time;steady_error;iae;settled;cost;best_in_stage\n";
@@ -220,7 +221,7 @@ void runDemo() {
 
     std::ofstream summary("results/summary.csv");
     if (!summary) {
-        throw std::runtime_error("Не удалось открыть results/summary.csv");
+        throw SimulationError("Не удалось открыть results/summary.csv");
     }
     summary << "slug;plant;setpoint;tuned_setpoint;criterion;kp;ki;kd;steps;"
                "settling_step;settling_time;overshoot_percent;steady_error;"
@@ -303,7 +304,7 @@ void runDemo() {
     // Сравнение критериев автоматической настройки на Model 1.1 (w = 10).
     std::ofstream criteria("results/criteria_model_1_1.csv");
     if (!criteria) {
-        throw std::runtime_error("Не удалось открыть results/criteria_model_1_1.csv");
+        throw SimulationError("Не удалось открыть results/criteria_model_1_1.csv");
     }
     criteria << "criterion;kp;ki;kd;overshoot_percent;settling_step;steady_error;"
                 "iae;settled;cost;evaluations\n";
@@ -354,14 +355,13 @@ void runDemo() {
 int readInt(const std::string& prompt, int minValue, int maxValue) {
     while (true) {
         std::cout << prompt;
-        long long x = 0;
-        if (std::cin >> x) {
+        if (long long x = 0; std::cin >> x) {
             if (x >= minValue && x <= maxValue) {
                 return static_cast<int>(x);
             }
         } else {
             if (std::cin.eof()) {
-                throw std::runtime_error("Ввод завершён (EOF)");
+                throw SimulationError("Ввод завершён (EOF)");
             }
             std::cin.clear();
         }
@@ -375,15 +375,14 @@ double readDouble(const std::string& prompt, double minValue,
                   bool strictGreater) {
     while (true) {
         std::cout << prompt;
-        double x = 0.0;
-        if (std::cin >> x) {
+        if (double x = 0.0; std::cin >> x) {
             if (std::isfinite(x) &&
                 (strictGreater ? x > minValue : x >= minValue)) {
                 return x;
             }
         } else {
             if (std::cin.eof()) {
-                throw std::runtime_error("Ввод завершён (EOF)");
+                throw SimulationError("Ввод завершён (EOF)");
             }
             std::cin.clear();
         }
@@ -530,8 +529,8 @@ void printUsage() {
 
 int main(int argc, char** argv) {
     try {
-        for (int i = 1; i < argc; ++i) {
-            const std::string arg = argv[i];
+        if (argc > 1) {
+            const std::string arg = argv[1];
             if (arg == "--help" || arg == "-h") {
                 printUsage();
                 return 0;
